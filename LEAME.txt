@@ -1,0 +1,28 @@
+# Sistema de Gestión de Cursos (Simple)
+
+Este es un proyecto minimalista creado con ASP.NET Core Razor Pages y Npgsql para conectarse a PostgreSQL.
+
+## Requisitos
+1. **.NET SDK:** El proyecto está en .NET 8, pero es compatible con .NET 10.
+2. **PostgreSQL:** Debes tener una base de datos PostgreSQL activa.
+
+## Instrucciones de Configuración
+
+1. **Crear la Base de Datos:**
+   Ejecuta el contenido del archivo `init.sql` en tu servidor PostgreSQL para crear las tablas necesarias.
+
+2. **Configurar la Conexión:**
+   Abre el archivo `appsettings.json` y modifica la cadena de conexión `PostgresConnection` con tu host, nombre de base de datos, usuario y contraseña.
+
+3. **Ejecutar la Aplicación:**
+   Desde la carpeta raíz del proyecto (`GestionCursos`), abre una terminal y ejecuta:
+   ```bash
+   dotnet run
+   ```
+   Luego abre tu navegador en `http://localhost:5000` (o el puerto que indique la consola).
+
+## Estructura
+- **Index.cshtml:** Contiene la interfaz de una sola página con las secciones de Estudiantes, Cursos e Inscripciones.
+- **Index.cshtml.cs:** Contiene la lógica de negocio y consultas SQL directas.
+- **Models/:** Clases de datos simples.
+- **init.sql:** Script para inicializar tu base de datos.

@@ -1,0 +1,210 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Gestión de Cursos";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Sistema de Gestión de Cursos</h1>
+    <h4 class="text-muted d-block text-center mb-4">Uniandes | Universidad Regional Autónoma de los Andes</h4>
+    @if (!string.IsNullOrEmpty(Model.MensajeError))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @Model.MensajeError
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Sección Estudiantes -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Registrar Estudiante</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="RegistrarEstudiante">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input asp-for="NuevoEstudiante.Nombre" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Apellido</label>
+                            <input asp-for="NuevoEstudiante.Apellido" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input asp-for="NuevoEstudiante.Email" type="email" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Fecha de Nacimiento</label>
+                            <input asp-for="NuevoEstudiante.FechaNacimiento" type="date" class="form-control" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Registrar Estudiante</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h5>Lista de Estudiantes</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var est in Model.Estudiantes)
+                            {
+                                <tr>
+                                    <td>@est.Nombre @est.Apellido</td>
+                                    <td>@est.Email</td>
+                                    <td>
+                                        <form method="post" asp-page-handler="EliminarEstudiante" asp-route-id="@est.EstudianteId" onsubmit="return confirm('¿Eliminar estudiante?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Cursos -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Registrar Curso</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="RegistrarCurso">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre del Curso</label>
+                            <input asp-for="NuevoCurso.Nombre" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea asp-for="NuevoCurso.Descripcion" class="form-control"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha Inicio</label>
+                                <input asp-for="NuevoCurso.FechaInicio" type="date" class="form-control" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha Fin</label>
+                                <input asp-for="NuevoCurso.FechaFin" type="date" class="form-control" required />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Registrar Curso</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h5>Lista de Cursos</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Curso</th>
+                                <th>Inicio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var curso in Model.Cursos)
+                            {
+                                <tr>
+                                    <td>@curso.Nombre</td>
+                                    <td>@curso.FechaInicio.ToShortDateString()</td>
+                                    <td>
+                                        <form method="post" asp-page-handler="EliminarCurso" asp-route-id="@curso.CursoId" onsubmit="return confirm('¿Eliminar curso?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Sección Inscripciones -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white text-center">
+                    <h5 class="mb-0">Inscribir Estudiante en Curso</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="Inscribir" class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label">Estudiante</label>
+                            <select asp-for="EstudianteIdInscripcion" class="form-select" required>
+                                <option value="">Seleccione un estudiante...</option>
+                                @foreach (var est in Model.Estudiantes)
+                                {
+                                    <option value="@est.EstudianteId">@est.Nombre @est.Apellido</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label">Curso</label>
+                            <select asp-for="CursoIdInscripcion" class="form-select" required>
+                                <option value="">Seleccione un curso...</option>
+                                @foreach (var curso in Model.Cursos)
+                                {
+                                    <option value="@curso.CursoId">@curso.Nombre</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-info text-white w-100">Inscribir</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h5 class="text-center">Inscripciones Actuales</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Estudiante</th>
+                                <th>Curso</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ins in Model.Inscripciones)
+                            {
+                                <tr>
+                                    <td>@ins.InscripcionId</td>
+                                    <td>@ins.EstudianteNombre</td>
+                                    <td>@ins.CursoNombre</td>
+                                    <td>
+                                        <form method="post" asp-page-handler="EliminarInscripcion" asp-route-id="@ins.InscripcionId" onsubmit="return confirm('¿Eliminar inscripción?');">
+                                            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
